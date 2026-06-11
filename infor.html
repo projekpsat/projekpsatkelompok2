@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika - Computational Thinking</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800">
+
+<header class="bg-green-700 text-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+
+        <div class="flex items-center space-x-3 mb-2 md:mb-0">
+
+            <i class="fa-solid fa-laptop-code text-3xl text-emerald-200"></i>
+
+            <h1 class="text-2xl font-bold tracking-wide">
+                Informatika
+
+                <span class="text-xs font-normal block text-emerald-100">
+                    Computational Thinking pada Kalkulator Jejak Karbon
+                </span>
+            </h1>
+
+        </div>
+
+        <button onclick="history.back()"
+            class="bg-white text-emerald-700 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-100 transition">
+
+            <i class="fa-solid fa-arrow-left mr-2"></i>Back
+
+        </button>
+
+    </div>
+</header>
+
+<main class="container mx-auto px-4 py-8 space-y-12 max-w-5xl">
+
+    <!-- HERO -->
+    <section class="bg-gradient-to-r from-green-700 to-emerald-900 text-white p-8 rounded-3xl shadow-lg mb-8">
+
+        <h2 class="text-3xl font-bold mb-3">
+            Computational Thinking dalam Kalkulator Jejak Karbon
+        </h2>
+
+        <p class="text-emerald-100 leading-relaxed text-justify">
+            Computational Thinking merupakan metode pemecahan masalah
+            yang digunakan dalam Informatika melalui proses dekomposisi,
+            pengenalan pola, abstraksi, dan perancangan algoritma.
+            Pada proyek Carbon Footprint Calculator, konsep ini digunakan
+            untuk menghitung dan mengelompokkan emisi karbon pengguna.
+        </p>
+
+    </section>
+
+    <!-- DEKOMPOSISI -->
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+
+        <div class="flex items-center gap-3 mb-4">
+
+            <div class="bg-emerald-100 text-emerald-700 p-3 rounded-lg">
+                <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+
+            <h2 class="text-xl font-bold">
+                1. Dekomposisi Masalah
+            </h2>
+
+        </div>
+
+        <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-200">
+
+            <h3 class="font-bold text-lg mb-4">
+                Pemecahan Sistem Menjadi Sub-Komponen
+            </h3>
+
+            <p class="mb-4">
+                Dalam Carbon Footprint Calculator, masalah besar dipecah
+                menjadi beberapa bagian agar lebih mudah dipahami dan
+                diselesaikan.
+            </p>
+
+            <ul class="list-disc pl-5 space-y-2">
+
+    <li>
+        <strong>Homepage:</strong>
+        Menampilkan identitas proyek, navigasi utama, dan daftar menu mata pelajaran.
+    </li>
+
+    <li>
+        <strong>Menu Materi:</strong>
+        Pengguna memilih salah satu mata pelajaran untuk melihat materi yang tersedia.
+    </li>
+
+    <li>
+        <strong>Halaman Konten:</strong>
+        Sistem menampilkan informasi, artikel, grafik, flowchart, dokumentasi, atau hasil analisis sesuai menu yang dipilih.
+    </li>
+
+    <li>
+        <strong>Navigasi:</strong>
+        Pengguna dapat kembali ke halaman utama dan memilih materi lainnya.
+    </li>
+
+</ul>
+
+        </div>
+
+    </section>
+
+    <!-- FLOWCHART -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+
+    <div class="flex items-center gap-3 mb-4">
+
+        <div class="bg-blue-100 text-blue-700 p-3 rounded-lg">
+            <i class="fa-solid fa-diagram-project"></i>
+        </div>
+
+        <h2 class="text-xl font-bold">
+            2. Rancangan Flowchart Sistem
+        </h2>
+
+    </div>
+
+    <p class="text-slate-700 leading-relaxed mb-6 text-justify text-justify">
+        Flowchart berikut menunjukkan alur navigasi website Carbon Footprint Calculator,
+mulai dari halaman utama hingga pengguna mengakses berbagai materi,
+dokumentasi kegiatan, dan informasi proyek.
+    </p>
+
+    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+
+        <img
+            src="C:assets/flowchart.jpeg"
+            alt="Flowchart Carbon Footprint Calculator"
+            class="w-full max-w-4xl mx-auto rounded-xl shadow-lg hover:scale-105 transition duration-300">
+
+    
+
+    </div>
+
+    <div class="mt-6 bg-emerald-50 border border-emerald-200 p-5 rounded-xl">
+
+        <h3 class="font-bold mb-3">
+            Analisis Flowchart
+        </h3>
+
+        <p class="leading-relaxed text-justify">
+    Website diawali dengan halaman utama yang menampilkan menu navigasi
+    dan ikon mata pelajaran. Pengguna dapat memilih salah satu menu untuk
+    membuka halaman materi yang berkaitan dengan tema emisi karbon dan
+    lingkungan. Setiap halaman menampilkan informasi, grafik, flowchart,
+    biografi, glosarium, dokumentasi kegiatan, maupun hasil analisis sesuai
+    mata pelajaran. Setelah selesai membaca materi, pengguna dapat kembali
+    ke halaman utama dan memilih menu lainnya hingga seluruh konten selesai
+    dipelajari.
+</p>
+
+    </div>
+
+</section>
+
+    <!-- IF ELSE -->
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+
+        <div class="flex items-center gap-3 mb-4">
+
+            <div class="bg-yellow-100 text-yellow-700 p-3 rounded-lg">
+                <i class="fa-solid fa-code-branch"></i>
+            </div>
+
+            <h2 class="text-xl font-bold">
+                3. Struktur Navigasi Website
+            </h2>
+
+        </div>
+
+        <p class="text-slate-700 leading-relaxed mb-6">
+    Website menggunakan struktur navigasi berbasis menu yang memungkinkan
+    pengguna berpindah dari halaman utama menuju berbagai halaman materi
+    dan kembali lagi menggunakan tombol Back.
+</p>
+
+        <div class="grid md:grid-cols-3 gap-4">
+
+            <div class="bg-green-50 border border-green-200 p-4 rounded-xl">
+
+                <h4 class="font-semibold mb-2">
+                    🟢 Homepage
+                </h4>
+
+                <p class="text-sm">
+                    Menampilkan identitas proyek dan menu utama.
+                </p>
+
+            </div>
+
+            <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl">
+
+                <h4 class="font-semibold mb-2">
+                    🟡 Halaman Materi
+                </h4>
+
+                <p class="text-sm">
+                    Menampilkan materi setiap mata pelajaran.
+                </p>
+
+            </div>
+
+            <div class="bg-red-50 border border-red-200 p-4 rounded-xl">
+
+                <h4 class="font-semibold mb-2">     
+                🔴 Dokumentasi & Notulen
+                </h4>
+
+                <p class="text-sm">
+                    Menampilkan kegiatan proyek serta hasil rapat kelompok.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TIPE DATA -->
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+
+        <div class="flex items-center gap-3 mb-4">
+
+            <div class="bg-purple-100 text-purple-700 p-3 rounded-lg">
+                <i class="fa-solid fa-database"></i>
+            </div>
+
+            <h2 class="text-xl font-bold">
+                4. Pemetaan Tipe Data
+            </h2>
+
+        </div>
+
+        <div class="space-y-4">
+
+            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>namaMenu</strong> → String
+</div>
+
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>namaHalaman</strong> → String
+</div>
+
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>judulMateri</strong> → String
+</div>
+
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>jumlahMenu</strong> → Integer
+</div>
+
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>statusNavigasi</strong> → Boolean
+</div>
+
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>linkHalaman</strong> → String
+</div>
+
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>gambarMateri</strong> → String (Path File)
+</div>
+
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+    <strong>deskripsiMateri</strong> → String
+</div>
+
+<p class="mt-5 text-slate-700 leading-relaxed text-justify">
+Tipe data digunakan untuk menyimpan informasi pada website seperti nama menu,
+judul halaman, tautan navigasi, gambar, dan status perpindahan halaman.
+Pemilihan tipe data yang tepat membantu sistem mengelola informasi secara
+terstruktur dan mudah diproses oleh browser.
+</p>
+
+        </div>
+
+    </section>
+
+    <!-- VALIDASI -->
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+
+        <div class="flex items-center gap-3 mb-4">
+
+            <div class="bg-rose-100 text-rose-700 p-3 rounded-lg">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+
+            <h2 class="text-xl font-bold">
+                5. Validasi Alur dan Refleksi Informatika
+            </h2>
+
+        </div>
+
+        <section class="bg-gradient-to-r from-green-700 to-emerald-900 text-white p-8 rounded-3xl shadow-lg text-justify">
+
+            <p class="mb-4">
+                Validasi dilakukan dengan menguji program menggunakan
+                berbagai data masukan untuk memastikan seluruh proses
+                berjalan sesuai rancangan.
+            </p>
+
+            <p class="mb-4">
+                Contoh pengujian:
+Pengguna membuka halaman utama,
+memilih menu Pancasila,
+mengakses Dokumentasi Kegiatan,
+kemudian kembali ke Homepage menggunakan tombol Back.
+            </p>
+
+            <p class="mb-4">
+                Hasil pengujian menunjukkan seluruh halaman,
+tautan menu, dokumentasi kegiatan, dan notulen
+dapat diakses dengan baik sesuai rancangan flowchart.
+            </p>
+
+            <p class="mb-4">
+                Program tidak menggunakan perulangan (loop),
+                sehingga tidak memiliki risiko infinite loop.
+            </p>
+
+            <p>
+                Melalui proyek Carbon Footprint Calculator,
+                siswa dapat memahami penerapan Computational Thinking,
+                algoritma, flowchart, tipe data, dan logika percabangan
+                dalam menyelesaikan permasalahan nyata menggunakan teknologi.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 text-center py-6 mt-12">
+
+    <p>
+        &copy; 2026 Projek PSAT
+    </p>
+
+    <p class="text-sm mt-2">
+        Computational Thinking pada Carbon Footprint Calculator
+    </p>
+
+</footer>
+
+<script>
+    console.log("Website Informatika Berhasil Dimuat");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi - Proyek Karbon Digital</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .card{
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+<!-- HEADER -->
+<header class="bg-green-700 text-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+
+        <div>
+            <h1 class="text-2xl font-bold">
+                Dokumentasi Proyek
+            </h1>
+            <p class="text-sm text-emerald-100">
+                Timeline 2–8 Juni 2026
+            </p>
+        </div>
+
+        <a href="javascript:history.back()"
+        class="bg-white text-emerald-700 px-4 py-2 rounded-lg font-semibold hover:bg-slate-200 transition">
+            <i class="fa-solid fa-arrow-left mr-2"></i>
+            Back
+        </a>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="container mx-auto px-4 py-8 max-w-5xl">
+
+    <div class="bg-gradient-to-r from-green-700 to-emerald-900 text-white p-8 rounded-3xl shadow-lg">
+
+        <h2 class="text-3xl font-bold mb-3">
+            Dokumentasi Kegiatan Proyek
+        </h2>
+
+        <p class="text-emerald-100 leading-relaxed">
+            Halaman ini berisi dokumentasi kegiatan pengembangan Proyek
+            Kalkulator Jejak Karbon Digital selama periode
+            2–8 Juni 2026 mulai dari perencanaan, pengembangan,
+            pengujian, hingga finalisasi proyek.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTENT -->
+<main class="flex-grow">
+
+<section class="container mx-auto px-4 py-12">
+
+    <h2 class="text-3xl font-bold text-green-800 text-center mb-10">
+        Timeline Kegiatan
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- 2 Juni -->
+        <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+            <img src="assets/2juni.jpeg"
+            class="w-full h-auto">
+
+            <div class="p-5">
+                <h3 class="font-bold text-xl text-green-700 text-center">
+                    2 Juni 2026
+                </h3>
+
+                <p class="text-slate-600 mt-3 text-center">
+                    Diskusi awal kelompok, menentukan tema proyek
+                    kalkulator karbon digital serta pembagian tugas
+                    masing-masing anggota tim.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3 Juni -->
+        <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+            <img src="assets/3juni.jpeg"
+            class="w-full h-auto">
+
+            <div class="p-5">
+                <h3 class="font-bold text-xl text-green-700 text-center">
+                    3 Juni 2026
+                </h3>
+
+            <p class="text-slate-600 mt-3 text-center">
+                Mulai pembuatan struktur HTML dan desain awal halaman
+                utama website Kalkulator Jejak Karbon.
+            </p>
+        </div>
+        </div>
+        <!-- 4 Juni -->
+        <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+            <img src="assets/4juni.jpeg"
+            class="w-full h-auto">
+
+            <div class="p-5">
+                <h3 class="font-bold text-xl text-green-700 text-center">
+                    4 Juni 2026
+                </h3>
+
+                <p class="text-slate-600 mt-3 text-center">
+                    Pengembangan fitur kalkulator emisi menggunakan
+                    JavaScript untuk menghitung jejak karbon pengguna.
+                </p>
+            </div>
+        </div>
+
+         <!-- 5 Juni -->
+        <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+            <img src="assets/5juni.png"
+            class="w-full h-auto">
+
+            <div class="p-5">
+                <h3 class="font-bold text-xl text-green-700 text-center">
+                    5 Juni 2026
+                </h3>
+
+                <p class="text-slate-600 mt-3 text-center">
+                    Perbaikan tampilan antarmuka menggunakan Tailwind CSS
+                    agar lebih modern, rapi, dan responsif.
+                </p>
+            </div>
+        </div>
+
+        <!-- 8 Juni -->
+<div class="card bg-white rounded-xl shadow-lg overflow-hidden md:col-span-2 max-w-xl mx-auto">
+
+    <img src="assets/8juni.jpeg"
+    class="w-full h-auto rounded-t-xl">
+
+    <div class="p-5">
+        <h3 class="font-bold text-xl text-green-700 text-center">
+            8 Juni 2026
+        </h3>
+
+        <p class="text-slate-600 mt-3 text-center">
+            Finalisasi proyek, penyusunan dokumentasi akhir,
+            dan persiapan presentasi hasil proyek.
+        </p>
+    </div>
+
+</div>
+   
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 text-center py-6 mt-10">
+    <p>&copy; 2026 Projek PSAT</p>
+
+    <p class="text-sm mt-1">
+        Dokumentasi Proyek Kalkulator Jejak Karbon Digital
+    </p>
+</footer>
+
+</body>
+</html>

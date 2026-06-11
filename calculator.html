@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Carbon Footprint Calculator</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.tab-btn.active{
+    background:white;
+    color:#15803d;
+    border-bottom:4px solid #15803d;
+}
+
+input[type=range]{
+    accent-color:#15803d;
+}
+
+.fade{
+    animation:fade .3s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800">
+
+<!-- HEADER -->
+<header class="bg-green-700 text-white shadow-md sticky top-0 z-50">
+
+    <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+
+        <div class="flex items-center gap-3 mb-3 md:mb-0">
+
+            <i class="fa-solid fa-leaf text-3xl text-green-200"></i>
+
+            <div>
+
+                <h1 class="text-2xl font-bold">
+                    Carbon Footprint Calculator
+                </h1>
+
+                <span class="text-sm text-green-100">
+                    Kalkulator Jejak Karbon Harian
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            onclick="history.back()"
+            class="bg-white text-green-700 px-4 py-2 rounded-lg font-semibold hover:bg-green-100 transition">
+
+            <i class="fa-solid fa-arrow-left mr-2"></i>
+            Back
+
+        </button>
+
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<main class="container mx-auto px-4 py-8 max-w-5xl">
+
+<!-- HERO -->
+<section
+class="bg-gradient-to-r from-green-700 to-emerald-900 text-white p-8 rounded-3xl shadow-lg mb-8">
+
+    <h2 class="text-3xl font-bold mb-4">
+        🌱 Hitung Jejak Karbon Anda
+    </h2>
+
+    <p class="text-green-100 leading-relaxed">
+
+        Jejak karbon adalah jumlah emisi karbon dioksida (CO₂)
+        yang dihasilkan dari aktivitas manusia seperti transportasi,
+        penggunaan listrik, konsumsi makanan, dan pola belanja.
+
+        Gunakan kalkulator ini untuk mengetahui perkiraan emisi
+        karbon Anda dan mulai menerapkan gaya hidup yang lebih
+        ramah lingkungan.
+
+    </p>
+
+</section>
+
+<!-- CARD -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+
+    <!-- TAB -->
+    <div class="grid grid-cols-2 md:grid-cols-4 bg-slate-100">
+
+        <button
+            class="tab-btn active py-4 font-semibold transition"
+            onclick="showTab(0)">
+
+            🚗 Transportasi
+
+        </button>
+
+        <button
+            class="tab-btn py-4 font-semibold transition"
+            onclick="showTab(1)">
+
+            ⚡ Energi Rumah
+
+        </button>
+
+        <button
+            class="tab-btn py-4 font-semibold transition"
+            onclick="showTab(2)">
+
+            🍽️ Makanan
+
+        </button>
+
+        <button
+            class="tab-btn py-4 font-semibold transition"
+            onclick="showTab(3)">
+
+            🛒 Belanja
+
+        </button>
+
+    </div>
+
+    <div class="p-8">
+
+        <!-- TRANSPORTASI -->
+        <div class="section active fade">
+
+            <h2
+            class="text-2xl font-bold text-green-700 border-l-4 border-green-600 pl-4 mb-6">
+
+                Transportasi
+
+            </h2>
+
+            <div class="space-y-6">
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Jarak Tempuh Kendaraan Pribadi
+                    </label>
+
+                    <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="0"
+                        id="jarak"
+                        class="w-full">
+
+                    <p class="text-slate-500 mt-2">
+                        <span id="jarakValue">0</span> km/hari
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Jenis Kendaraan
+                    </label>
+
+                    <select
+                        id="kendaraan"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                        <option>Mobil bensin</option>
+                        <option>Mobil diesel</option>
+                        <option>Motor</option>
+                        <option>Mobil listrik</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Frekuensi Transportasi Umum
+                    </label>
+
+                    <input
+                        type="range"
+                        min="0"
+                        max="7"
+                        value="0"
+                        id="umum"
+                        class="w-full">
+
+                    <p class="text-slate-500 mt-2">
+                        <span id="umumValue">0</span> hari/minggu
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Frekuensi Penerbangan
+                    </label>
+
+                    <input
+                        type="number"
+                        id="terbang"
+                        value="0"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                </div>
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Rata-rata Jarak Penerbangan
+                    </label>
+
+                    <select
+                        id="jarakTerbang"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                        <option>< 500 km</option>
+                        <option>500 - 1500 km</option>
+                        <option>> 1500 km</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="flex justify-end mt-8">
+
+                <button
+                    onclick="nextTab()"
+                    class="bg-green-700 text-white px-6 py-3 rounded-full hover:bg-green-800">
+
+                    Selanjutnya →
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ENERGI RUMAH -->
+        <div class="section fade">
+
+            <h2
+            class="text-2xl font-bold text-green-700 border-l-4 border-green-600 pl-4 mb-6">
+
+                Energi Rumah
+
+            </h2>
+
+            <div class="space-y-6">
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Pemakaian Listrik (kWh/bulan)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="listrik"
+                        value="100"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                </div>
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Pemakaian LPG (tabung/bulan)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="gas"
+                        value="1"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                </div>
+
+            </div>
+
+            <div class="flex justify-between mt-8">
+
+                <button
+                    onclick="prevTab()"
+                    class="bg-slate-500 text-white px-6 py-3 rounded-full">
+
+                    ← Sebelumnya
+
+                </button>
+
+                <button
+                    onclick="nextTab()"
+                    class="bg-green-700 text-white px-6 py-3 rounded-full">
+
+                    Selanjutnya →
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MAKANAN -->
+        <div class="section fade">
+
+            <h2
+            class="text-2xl font-bold text-green-700 border-l-4 border-green-600 pl-4 mb-6">
+
+                Makanan
+
+            </h2>
+
+            <div class="space-y-6">
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Konsumsi Daging per Minggu
+                    </label>
+
+                    <select
+                        id="daging"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                        <option>0 kali</option>
+                        <option>1-3 kali</option>
+                        <option>4-6 kali</option>
+                        <option>Setiap hari</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Konsumsi Makanan Lokal
+                    </label>
+
+                    <select
+                        id="lokal"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                        <option>Sering</option>
+                        <option>Kadang-kadang</option>
+                        <option>Jarang</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="flex justify-between mt-8">
+
+                <button
+                    onclick="prevTab()"
+                    class="bg-slate-500 text-white px-6 py-3 rounded-full">
+
+                    ← Sebelumnya
+
+                </button>
+
+                <button
+                    onclick="nextTab()"
+                    class="bg-green-700 text-white px-6 py-3 rounded-full">
+
+                    Selanjutnya →
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- BELANJA -->
+        <div class="section fade">
+
+            <h2
+            class="text-2xl font-bold text-green-700 border-l-4 border-green-600 pl-4 mb-6">
+
+                Belanja
+
+            </h2>
+
+            <div class="space-y-6">
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Frekuensi Belanja Barang Baru
+                    </label>
+
+                    <input
+                        type="number"
+                        id="belanja"
+                        value="0"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                </div>
+
+                <div>
+
+                    <label class="block font-semibold mb-2">
+                        Penggunaan Barang Daur Ulang
+                    </label>
+
+                    <select
+                        id="daur"
+                        class="w-full border border-slate-300 rounded-xl p-3">
+
+                        <option>Sering</option>
+                        <option>Kadang-kadang</option>
+                        <option>Tidak Pernah</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="flex justify-between mt-8">
+
+                <button
+                    onclick="prevTab()"
+                    class="bg-slate-500 text-white px-6 py-3 rounded-full">
+
+                    ← Sebelumnya
+
+                </button>
+
+                <button
+                    onclick="hitungKarbon()"
+                    class="bg-gradient-to-r from-green-700 to-emerald-900 text-white px-8 py-3 rounded-full hover:scale-105 transition">
+
+                    <i class="fa-solid fa-calculator mr-2"></i>
+                    Hitung Jejak Karbon
+
+                </button>
+
+            </div>
+
+            <!-- HASIL -->
+            <div
+                id="hasil"
+                class="hidden mt-8 rounded-2xl p-8 text-center">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- INFORMASI -->
+<section class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 mt-8">
+
+    <div class="flex items-center gap-3 mb-6">
+
+        <div class="bg-yellow-100 text-yellow-700 p-3 rounded-xl">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <h2 class="text-xl font-bold">
+            Kategori Emisi Karbon
+        </h2>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+
+        <div class="bg-green-50 border border-green-200 p-4 rounded-xl">
+
+            <h3 class="font-bold text-green-700 mb-2">
+                🟢 Rendah
+            </h3>
+
+            <p>
+                Emisi karbon di bawah 500 kg CO₂/tahun.
+            </p>
+
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl">
+
+            <h3 class="font-bold text-yellow-700 mb-2">
+                🟡 Sedang
+            </h3>
+
+            <p>
+                Emisi karbon antara 500–1000 kg CO₂/tahun.
+            </p>
+
+        </div>
+
+        <div class="bg-red-50 border border-red-200 p-4 rounded-xl">
+
+            <h3 class="font-bold text-red-700 mb-2">
+                🔴 Tinggi
+            </h3>
+
+            <p>
+                Emisi karbon di atas 1000 kg CO₂/tahun.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 text-center py-6 mt-12">
+
+    <p>
+        &copy; 2026 Projek PSAT
+    </p>
+
+    <p class="text-sm mt-2">
+        Carbon Footprint Calculator - Peduli Lingkungan dan Masa Depan Bumi
+    </p>
+
+</footer>
+
+```html
+<script>
+
+let currentTab = 0;
+
+const tabs = document.querySelectorAll(".tab-btn");
+const sections = document.querySelectorAll(".section");
+
+function showTab(index){
+
+    tabs.forEach(tab=>{
+        tab.classList.remove("active");
+    });
+
+    sections.forEach(sec=>{
+        sec.classList.remove("active");
+    });
+
+    tabs[index].classList.add("active");
+    sections[index].classList.add("active");
+
+    currentTab = index;
+}
+
+function nextTab(){
+
+    if(currentTab < sections.length - 1){
+        showTab(currentTab + 1);
+    }
+
+}
+
+function prevTab(){
+
+    if(currentTab > 0){
+        showTab(currentTab - 1);
+    }
+
+}
+
+/* SLIDER JARAK */
+document.getElementById("jarak").oninput = function(){
+
+    document.getElementById("jarakValue").innerText = this.value;
+
+}
+
+/* SLIDER TRANSPORTASI UMUM */
+document.getElementById("umum").oninput = function(){
+
+    document.getElementById("umumValue").innerText = this.value;
+
+}
+
+function hitungKarbon(){
+
+    let total = 0;
+
+    /* TRANSPORTASI */
+    let jarak =
+        parseInt(document.getElementById("jarak").value) || 0;
+
+    let umum =
+        parseInt(document.getElementById("umum").value) || 0;
+
+    let terbang =
+        parseInt(document.getElementById("terbang").value) || 0;
+
+    total += jarak * 2;
+    total += umum * 10;
+    total += terbang * 150;
+
+    /* ENERGI */
+    let listrik =
+        parseInt(document.getElementById("listrik").value) || 0;
+
+    let gas =
+        parseInt(document.getElementById("gas").value) || 0;
+
+    total += listrik * 0.8;
+    total += gas * 50;
+
+    /* MAKANAN */
+    let daging =
+        document.getElementById("daging").value;
+
+    if(daging === "1-3 kali"){
+        total += 100;
+    }
+    else if(daging === "4-6 kali"){
+        total += 200;
+    }
+    else if(daging === "Setiap hari"){
+        total += 300;
+    }
+
+    let lokal =
+        document.getElementById("lokal").value;
+
+    if(lokal === "Kadang-kadang"){
+        total += 50;
+    }
+    else if(lokal === "Jarang"){
+        total += 100;
+    }
+
+    /* BELANJA */
+    let belanja =
+        parseInt(document.getElementById("belanja").value) || 0;
+
+    total += belanja * 20;
+
+    let daur =
+        document.getElementById("daur").value;
+
+    if(daur === "Kadang-kadang"){
+        total += 30;
+    }
+    else if(daur === "Tidak Pernah"){
+        total += 60;
+    }
+
+    let kategori = "";
+    let warna = "";
+    let icon = "";
+
+    if(total < 500){
+
+        kategori = "🟢 Rendah";
+        warna =
+            "bg-green-50 border border-green-200 text-green-700";
+        icon = "fa-seedling";
+
+    }
+    else if(total < 1000){
+
+        kategori = "🟡 Sedang";
+        warna =
+            "bg-yellow-50 border border-yellow-200 text-yellow-700";
+        icon = "fa-leaf";
+
+    }
+    else{
+
+        kategori = "🔴 Tinggi";
+        warna =
+            "bg-red-50 border border-red-200 text-red-700";
+        icon = "fa-triangle-exclamation";
+
+    }
+
+    const hasil =
+        document.getElementById("hasil");
+
+    hasil.className =
+        "mt-8 rounded-2xl p-8 text-center " + warna;
+
+    hasil.classList.remove("hidden");
+
+    hasil.innerHTML = `
+
+        <i class="fa-solid ${icon} text-5xl mb-4"></i>
+
+        <h3 class="text-3xl font-bold mb-3">
+            ${Math.round(total)} kg CO₂/tahun
+        </h3>
+
+        <p class="text-lg font-semibold mb-3">
+            Kategori: ${kategori}
+        </p>
+
+        <p class="mb-5">
+            Berdasarkan data yang Anda masukkan,
+            total jejak karbon diperkirakan sebesar
+            <strong>${Math.round(total)} kg CO₂/tahun</strong>.
+        </p>
+
+        <div class="bg-white/70 rounded-xl p-4 text-left">
+
+            <h4 class="font-bold mb-3">
+                Rincian Perhitungan
+            </h4>
+
+            <p>🚗 Transportasi : ${(jarak*2 + umum*10 + terbang*150).toFixed(0)} kg CO₂</p>
+
+            <p>⚡ Energi Rumah : ${(listrik*0.8 + gas*50).toFixed(0)} kg CO₂</p>
+
+            <p>🍽️ Makanan : ${
+                daging === "0 kali" ? 0 :
+                daging === "1-3 kali" ? 100 :
+                daging === "4-6 kali" ? 200 : 300
+            } kg CO₂</p>
+
+            <p>🛒 Belanja : ${(belanja*20).toFixed(0)} kg CO₂</p>
+
+        </div>
+
+    `;
+
+    hasil.scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+

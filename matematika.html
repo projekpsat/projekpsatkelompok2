@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika - Kalkulator Emisi Karbon</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-100 font-sans text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-green-700 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-calculator text-3xl text-emerald-200"></i>
+                <div>
+                    <h1 class="text-2xl font-bold">Matematika</h1>
+                    <p class="text-sm text-emerald-100">
+                        Analisis Perhitungan Emisi Karbon
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="history.back()"
+                class="bg-white text-emerald-700 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-100 transition">
+                <i class="fa-solid fa-arrow-left mr-2"></i>Back
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Hero -->
+<section class="container mx-auto px-4 mt-8 max-w-5xl">
+
+    <div class="bg-gradient-to-r from-green-700 to-emerald-900 text-white p-8 rounded-3xl shadow-lg">
+
+        <div class="text-center">
+            <h2 class="text-4xl font-bold mb-4">
+                Penerapan Matematika dalam Kalkulator Emisi Karbon
+            </h2>
+
+            <p class=" mx-auto text-emerald-100 text-justify">
+                Matematika digunakan untuk memodelkan, menghitung, memvalidasi,
+                dan menganalisis emisi karbon berdasarkan penggunaan listrik,
+                bahan bakar, dan jarak tempuh kendaraan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-10 space-y-8 max-w-5xl">
+
+        <!-- Kalkulator Emisi Karbon -->
+<section class="container mx-auto px-4 mt-8 max-w-5xl">
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- FORM INPUT -->
+        <section class="bg-white p-6 rounded-2xl shadow">
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-green-100 text-green-700 p-3 rounded-lg">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+
+                <h2 class="text-xl font-bold">
+                    Kalkulator Emisi Karbon
+                </h2>
+            </div>
+
+            <div class="space-y-5">
+
+                <div>
+                    <label class="block font-semibold mb-2">
+                        Penggunaan Listrik (kWh/hari)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="listrik"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-2">
+                        Jarak Perjalanan (km/hari)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="kendaraan"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-2">
+                        Penggunaan Bensin (liter/minggu)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sampah"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <button
+                    onclick="hitungKarbon()"
+                    class="w-full bg-gradient-to-r from-green-700 to-emerald-900 text-white py-3 rounded-xl font-semibold hover:scale-105 transition duration-300">
+
+                    <i class="fa-solid fa-calculator mr-2"></i>
+                    Hitung Jejak Karbon
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- HASIL -->
+        <section class="bg-white p-6 rounded-2xl shadow">
+
+            <div class="flex items-center gap-3 mb-6">
+
+                <div class="bg-blue-100 text-blue-700 p-3 rounded-lg">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+
+                <h2 class="text-xl font-bold">
+                    Hasil Perhitungan
+                </h2>
+
+            </div>
+
+            <div
+                id="hasil"
+                class="bg-slate-100 rounded-2xl p-8 text-center">
+
+                <i class="fa-solid fa-seedling text-5xl text-green-600 mb-4"></i>
+
+                <p class="text-slate-500">
+                    Hasil akan muncul di sini setelah perhitungan dilakukan.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+        <!-- Pemodelan Aljabar -->
+        <section class="bg-white p-6 rounded-2xl shadow">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-blue-100 p-3 rounded-lg text-blue-700">
+                    <i class="fa-solid fa-square-root-variable text-xl"></i>
+                </div>
+
+                <h2 class="text-2xl font-bold">
+                    1. Pemodelan Aljabar
+                </h2>
+            </div>
+
+            <p class="text-slate-600 leading-relaxed">
+                Total emisi karbon dapat dimodelkan menggunakan fungsi linear
+                tiga variabel:
+            </p>
+
+            <div class="bg-slate-100 mt-4 p-5 rounded-xl text-center">
+                <h3 class="text-3xl font-bold text-emerald-700">
+                    E = 0,85x + 2,3y + 0,12z
+                </h3>
+            </div>
+
+            <ul class="list-disc ml-6 mt-4 text-slate-600 space-y-1">
+                <li>x = penggunaan listrik (kWh)</li>
+                <li>y = penggunaan BBM (liter)</li>
+                <li>z = jarak tempuh kendaraan (km)</li>
+            </ul>
+        </section>
+
+        <!-- Akurasi Aritmatika -->
+        <section class="bg-white p-6 rounded-2xl shadow">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-green-700 text-white p-3 border">
+                    <i class="fa-solid fa-calculator text-xl"></i>
+                </div>
+
+                <h2 class="text-2xl font-bold">
+                    2. Akurasi Aritmatika
+                </h2>
+            </div>
+
+            <p class="text-slate-600 mb-4">
+                Perhitungan manual dilakukan untuk memastikan rumus bekerja dengan benar.
+            </p>
+
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-300">
+                    <thead class="bg-green-700 text-white p-3 border">
+                        <tr>
+                            <th class="border p-3">Skenario</th>
+                            <th class="border p-3">Listrik (kWh)</th>
+                            <th class="border p-3">BBM (L)</th>
+                            <th class="border p-3">Jarak (km)</th>
+                            <th class="border p-3">Total Emisi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="text-center">
+                        <tr>
+                            <td class="border p-3">1</td>
+                            <td class="border p-3">100</td>
+                            <td class="border p-3">20</td>
+                            <td class="border p-3">50</td>
+                            <td class="border p-3">137,00</td>
+                        </tr>
+
+                        <tr>
+                            <td class="border p-3">2</td>
+                            <td class="border p-3">150</td>
+                            <td class="border p-3">30</td>
+                            <td class="border p-3">80</td>
+                            <td class="border p-3">206,10</td>
+                        </tr>
+
+                        <tr>
+                            <td class="border p-3">3</td>
+                            <td class="border p-3">200</td>
+                            <td class="border p-3">40</td>
+                            <td class="border p-3">100</td>
+                            <td class="border p-3">274,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Validasi Logika -->
+        <section class="bg-white p-6 rounded-2xl shadow">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-purple-100 p-3 rounded-lg text-purple-700">
+                    <i class="fa-solid fa-check-double text-xl"></i>
+                </div>
+
+                <h2 class="text-2xl font-bold">
+                    3. Validasi Logika Hitung
+                </h2>
+            </div>
+
+            <p class="text-slate-600 leading-relaxed">
+                Hasil perhitungan manual dibandingkan dengan hasil yang
+                ditampilkan oleh aplikasi web. Ketiga skenario menghasilkan
+                nilai yang sama sehingga rumus yang digunakan pada aplikasi
+                dinyatakan valid dan sesuai dengan perhitungan matematika.
+            </p>
+
+            <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg mt-4">
+                <p>
+                    ✓ Hasil manual = Hasil aplikasi web
+                </p>
+            </div>
+        </section>
+
+        <!-- Analisis Dampak -->
+        <section class="bg-white p-6 rounded-2xl shadow">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-orange-100 p-3 rounded-lg text-orange-700">
+                    <i class="fa-solid fa-chart-line text-xl"></i>
+                </div>
+
+                <h2 class="text-2xl font-bold">
+                    4. Analisis Dampak Variabel
+                </h2>
+            </div>
+
+            <p class="text-slate-600">
+                Data awal:
+            </p>
+
+            <ul class="list-disc ml-6 mt-3 text-slate-600">
+                <li>Listrik = 100 kWh</li>
+                <li>BBM = 20 liter</li>
+                <li>Jarak = 50 km</li>
+            </ul>
+
+            <p class="mt-4 text-slate-600">
+                Total emisi awal = <strong>137</strong>
+            </p>
+
+            <p class="mt-4 text-slate-600">
+                Jika penggunaan listrik meningkat 50% menjadi 150 kWh,
+                maka total emisi berubah menjadi <strong>179,5</strong>.
+            </p>
+
+            <div class="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg mt-4">
+                <strong>Persentase kenaikan emisi = 31,02%</strong>
+            </div>
+        </section>
+
+        <!-- Hierarki Operasi -->
+        <section class="bg-white p-6 rounded-2xl shadow">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-red-100 p-3 rounded-lg text-red-700">
+                    <i class="fa-solid fa-code text-xl"></i>
+                </div>
+
+                <h2 class="text-2xl font-bold">
+                    5. Hierarki Operasi (PEMDAS)
+                </h2>
+            </div>
+
+            <p class="text-slate-600 mb-4">
+                Rumus JavaScript yang digunakan:
+            </p>
+
+            <div class="bg-slate-900 text-green-400 p-4 rounded-lg overflow-x-auto">
+<pre>
+totalEmisi =
+(listrik * 0.85) +
+(bbm * 2.3) +
+(jarak * 0.12);
+</pre>
+            </div>
+
+            <ol class="list-decimal ml-6 mt-4 text-slate-600 space-y-2">
+                <li>Kurung dikerjakan terlebih dahulu.</li>
+                <li>Perkalian dilakukan di dalam kurung.</li>
+                <li>Hasil perkalian dijumlahkan.</li>
+                <li>Diperoleh total emisi karbon.</li>
+            </ol>
+
+            <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg mt-4">
+                Rumus telah mengikuti aturan operasi aritmatika
+                <strong>PEMDAS (Parentheses, Multiplication, Addition).</strong>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 mt-10">
+        <p>&copy; 2026 Projek PSAT</p>
+        <p class="text-sm mt-1">
+            Matematika - Kalkulator Emisi Karbon
+        </p>
+    </footer>
+
+    <script>
+function hitungKarbon(){
+
+    let listrik = parseFloat(document.getElementById("listrik").value) || 0;
+    let kendaraan = parseFloat(document.getElementById("kendaraan").value) || 0;
+    let sampah = parseFloat(document.getElementById("sampah").value) || 0;
+
+    let emisiListrik = listrik * 0.85;
+    let emisiKendaraan = kendaraan * 0.12;
+    let emisiSampah = sampah * 2.3;
+
+    let total = emisiListrik + emisiKendaraan + emisiSampah;
+
+    let kategori = "";
+    let warna = "";
+    let icon = "";
+
+    if(total < 50){
+        kategori = "🟢 Rendah";
+        warna = "bg-green-50 border border-green-200 text-green-700";
+        icon = "fa-seedling";
+    }
+    else if(total < 100){
+        kategori = "🟡 Sedang";
+        warna = "bg-yellow-50 border border-yellow-200 text-yellow-700";
+        icon = "fa-leaf";
+    }
+    else{
+        kategori = "🔴 Tinggi";
+        warna = "bg-red-50 border border-red-200 text-red-700";
+        icon = "fa-triangle-exclamation";
+    }
+
+    document.getElementById("hasil").className =
+    "rounded-2xl p-8 text-center " + warna;
+
+    document.getElementById("hasil").innerHTML = `
+        <i class="fa-solid ${icon} text-5xl mb-4"></i>
+
+        <h3 class="text-3xl font-bold mb-3">
+            ${total.toFixed(2)} kg CO₂
+        </h3>
+
+        <p class="text-lg font-semibold mb-2">
+            Kategori: ${kategori}
+        </p>
+
+        <p>
+            Berdasarkan data yang dimasukkan, perkiraan total emisi karbon Anda adalah
+            <strong>${total.toFixed(2)} kg CO₂</strong>.
+        </p>
+    `;
+}
+</script>
+</body>
+</html>
